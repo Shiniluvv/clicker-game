@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аниме-кликер</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: white;
+        }
+
+        #counter {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.8);
+            color: black;
+            padding: 8px 16px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        #upgrades {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 16px;
+        }
+
+        #clicker {
+            max-width: 400px;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            transition: transform 0.1s ease;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        #clicker:hover {
+            transform: scale(1.05);
+        }
+
+        #clicker:active {
+            transform: scale(0.95);
+        }
+
+        .upgrade-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            margin: 4px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .upgrade-btn:hover {
+            background: #45a049;
+        }
+
+        .level {
+            font-size: 18px;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            color: black;
+            padding: 5px 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div id="counter">Очки: <span id="points">0</span></div>
+    <div id="upgrades">
+        <button class="upgrade-btn" onclick="buyUpgrade1()">+1 за клик (Цена: 10)</button><br>
+        <button class="upgrade-btn" onclick="buyUpgrade2()">+5 за клик (Цена: 50)</button><br>
+        <button class="upgrade-btn" onclick="buyUpgrade3()">+10 за клик (Цена: 200)</button>
+    </div>
+    <img id="clicker" src="naruto.png" alt="Персонаж">
+    <div class="level">Уровень: <span id="level">1</span></div>
+
+    <script>
+        let points = 0;
+        let clickPower = 1;
+        let level = 1;
+
+        function updateDisplay() {
+            document.getElementById('points').textContent = points;
+            document.getElementById('level').textContent = level;
+        }
+
+        function updateImage() {
+            if (level <= 10) {
+                document.getElementById('clicker').src = "naruto.png";
+            } else if (level <= 20) {
+                document.getElementById('clicker').src = "hinata.png";
+            } else if (level <= 30) {
+                document.getElementById('clicker').src = "sasuke.png";
+            } else if (level <= 40) {
+                document.getElementById('clicker').src = "sakura.png";
+            } else if (level <= 50) {
+                document.getElementById('clicker').src = "kakashi.png";
+            } else if (level <= 60) {
+                document.getElementById('clicker').src = "itachi.png";
+            } else if (level <= 70) {
+                document.getElementById('clicker').src = "shikamaru.png";
+            } else {
+                document.getElementById('clicker').src = "gaara.png";
+            }
+        }
+
+        function buyUpgrade1() {
+            if (points >= 10) {
+                points -= 10;
+                clickPower += 1;
+                updateDisplay();
+            }
+        }
+
+        function buyUpgrade2() {
+            if (points >= 50) {
+                points -= 50;
+                clickPower += 5;
+                updateDisplay();
+            }
+        }
+
+        function buyUpgrade3() {
+            if (points >= 200) {
+                points -= 200;
+                clickPower += 10;
+                updateDisplay();
+            }
+        }
+
+        document.getElementById('clicker').addEventListener('click', function() {
+            points += clickPower;
+            updateDisplay();
+
+            level = Math.floor(points / 50) + 1;
+            updateDisplay();
+            updateImage();
+
+            const audio = new Audio("click.wav");
+            audio.volume = 0.3;
+            audio.play();
+        });
+
+        updateDisplay();
+        updateImage();
+    </script>
+</body>
+</html>
